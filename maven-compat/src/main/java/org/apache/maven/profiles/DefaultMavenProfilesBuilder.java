@@ -18,6 +18,9 @@
  */
 package org.apache.maven.profiles;
 
+import javax.inject.Named;
+import javax.inject.Singleton;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
@@ -25,7 +28,6 @@ import java.io.StringReader;
 import java.io.StringWriter;
 
 import org.apache.maven.profiles.io.xpp3.ProfilesXpp3Reader;
-import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.interpolation.EnvarBasedValueSource;
 import org.codehaus.plexus.interpolation.RegexBasedInterpolator;
 import org.codehaus.plexus.logging.AbstractLogEnabled;
@@ -37,7 +39,8 @@ import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
  * DefaultMavenProfilesBuilder
  */
 @Deprecated
-@Component(role = MavenProfilesBuilder.class)
+@Named
+@Singleton
 public class DefaultMavenProfilesBuilder extends AbstractLogEnabled implements MavenProfilesBuilder {
     private static final String PROFILES_XML_FILE = "profiles.xml";
 

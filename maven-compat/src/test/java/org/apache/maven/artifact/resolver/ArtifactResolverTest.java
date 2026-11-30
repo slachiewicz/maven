@@ -21,6 +21,7 @@ package org.apache.maven.artifact.resolver;
 import javax.inject.Inject;
 import javax.inject.Named;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -66,10 +67,20 @@ public class ArtifactResolverTest extends AbstractArtifactComponentTest {
     @Named("maven")
     private ArtifactMetadataSource source;
 
+    @Inject
+    @Named("test")
+    private ArtifactMetadataSource testSource;
+
     @Override
     @BeforeEach
     protected void setUp() throws Exception {
         super.setUp();
+
+        // The resolver is a JSR-330 bean: a Plexus descriptor can no longer redeclare its requirements, so
+        // the metadata source the resolver falls back to is replaced by hand.
+        Field sourceField = DefaultArtifactResolver.class.getDeclaredField("source");
+        sourceField.setAccessible(true);
+        sourceField.set(artifactResolver, testSource);
 
         projectArtifact = createLocalArtifact("project", "3.0");
     }

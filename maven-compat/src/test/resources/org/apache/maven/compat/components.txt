@@ -1,0 +1,53 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+#
+# role|hint|implementation|instantiation-strategy of every component maven-compat offered when it was
+# declared with Plexus annotations (generated META-INF/plexus/components.xml of 3.10.3-SNAPSHOT).
+org.apache.maven.artifact.deployer.ArtifactDeployer|default|org.apache.maven.artifact.deployer.DefaultArtifactDeployer|per-lookup
+org.apache.maven.artifact.installer.ArtifactInstaller|default|org.apache.maven.artifact.installer.DefaultArtifactInstaller|singleton
+org.apache.maven.artifact.manager.WagonManager|default|org.apache.maven.artifact.manager.DefaultWagonManager|singleton
+org.apache.maven.artifact.repository.ArtifactRepositoryFactory|default|org.apache.maven.artifact.repository.DefaultArtifactRepositoryFactory|singleton
+org.apache.maven.artifact.repository.layout.ArtifactRepositoryLayout|flat|org.apache.maven.artifact.repository.layout.FlatRepositoryLayout|singleton
+org.apache.maven.artifact.repository.metadata.RepositoryMetadataManager|default|org.apache.maven.artifact.repository.metadata.DefaultRepositoryMetadataManager|singleton
+org.apache.maven.artifact.resolver.ArtifactCollector|default|org.apache.maven.artifact.resolver.DefaultArtifactCollector|singleton
+org.apache.maven.artifact.resolver.ArtifactResolver|default|org.apache.maven.artifact.resolver.DefaultArtifactResolver|singleton
+org.apache.maven.execution.RuntimeInformation|default|org.apache.maven.execution.DefaultRuntimeInformation|singleton
+org.apache.maven.profiles.MavenProfilesBuilder|default|org.apache.maven.profiles.DefaultMavenProfilesBuilder|singleton
+org.apache.maven.project.MavenProjectBuilder|default|org.apache.maven.project.DefaultMavenProjectBuilder|singleton
+org.apache.maven.project.inheritance.ModelInheritanceAssembler|default|org.apache.maven.project.inheritance.DefaultModelInheritanceAssembler|singleton
+org.apache.maven.project.interpolation.ModelInterpolator|default|org.apache.maven.project.interpolation.StringSearchModelInterpolator|singleton
+org.apache.maven.project.path.PathTranslator|default|org.apache.maven.project.path.DefaultPathTranslator|singleton
+org.apache.maven.project.validation.ModelValidator|default|org.apache.maven.project.validation.DefaultModelValidator|singleton
+org.apache.maven.repository.MirrorSelector|default|org.apache.maven.repository.DefaultMirrorSelector|singleton
+org.apache.maven.repository.RepositorySystem|default|org.apache.maven.repository.legacy.LegacyRepositorySystem|singleton
+org.apache.maven.repository.legacy.UpdateCheckManager|default|org.apache.maven.repository.legacy.DefaultUpdateCheckManager|singleton
+org.apache.maven.repository.legacy.WagonManager|default|org.apache.maven.repository.legacy.DefaultWagonManager|singleton
+org.apache.maven.repository.legacy.repository.ArtifactRepositoryFactory|default|org.apache.maven.repository.legacy.repository.DefaultArtifactRepositoryFactory|singleton
+org.apache.maven.repository.legacy.resolver.LegacyArtifactCollector|default|org.apache.maven.repository.legacy.resolver.DefaultLegacyArtifactCollector|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolverFactory|default|org.apache.maven.repository.legacy.resolver.conflict.DefaultConflictResolverFactory|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver|default|org.apache.maven.repository.legacy.resolver.conflict.DefaultConflictResolver|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver|farthest|org.apache.maven.repository.legacy.resolver.conflict.FarthestConflictResolver|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver|nearest|org.apache.maven.repository.legacy.resolver.conflict.NearestConflictResolver|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver|newest|org.apache.maven.repository.legacy.resolver.conflict.NewestConflictResolver|singleton
+org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver|oldest|org.apache.maven.repository.legacy.resolver.conflict.OldestConflictResolver|singleton
+org.apache.maven.repository.legacy.resolver.transform.ArtifactTransformationManager|default|org.apache.maven.repository.legacy.resolver.transform.DefaultArtifactTransformationManager|singleton
+org.apache.maven.repository.legacy.resolver.transform.ArtifactTransformation|latest|org.apache.maven.repository.legacy.resolver.transform.LatestArtifactTransformation|singleton
+org.apache.maven.repository.legacy.resolver.transform.ArtifactTransformation|release|org.apache.maven.repository.legacy.resolver.transform.ReleaseArtifactTransformation|singleton
+org.apache.maven.repository.legacy.resolver.transform.ArtifactTransformation|snapshot|org.apache.maven.repository.legacy.resolver.transform.SnapshotTransformation|singleton
+org.apache.maven.repository.metadata.ClasspathTransformation|default|org.apache.maven.repository.metadata.DefaultClasspathTransformation|singleton
+org.apache.maven.repository.metadata.GraphConflictResolutionPolicy|default|org.apache.maven.repository.metadata.DefaultGraphConflictResolutionPolicy|singleton
+org.apache.maven.repository.metadata.GraphConflictResolver|default|org.apache.maven.repository.metadata.DefaultGraphConflictResolver|singleton

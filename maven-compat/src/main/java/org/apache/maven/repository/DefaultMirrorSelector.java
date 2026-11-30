@@ -18,6 +18,9 @@
  */
 package org.apache.maven.repository;
 
+import javax.inject.Named;
+import javax.inject.Singleton;
+
 import java.net.InetAddress;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -28,13 +31,13 @@ import java.util.regex.Pattern;
 import org.apache.maven.RepositoryUtils;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.settings.Mirror;
-import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.util.StringUtils;
 
 /**
  * DefaultMirrorSelector
  */
-@Component(role = MirrorSelector.class)
+@Named
+@Singleton
 public class DefaultMirrorSelector implements MirrorSelector {
 
     private static final String WILDCARD = "*";
