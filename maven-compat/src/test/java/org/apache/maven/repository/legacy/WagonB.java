@@ -18,8 +18,8 @@
  */
 package org.apache.maven.repository.legacy;
 
-import org.apache.maven.wagon.Wagon;
-import org.codehaus.plexus.component.annotations.Component;
+import javax.inject.Named;
+import javax.inject.Singleton;
 
 /**
  * Wagon for testing, for protocols <code>b1</code> and <code>b2</code>
@@ -27,7 +27,8 @@ import org.codehaus.plexus.component.annotations.Component;
  * @author <a href="mailto:carlos@apache.org">Carlos Sanchez</a>
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
  */
-@Component(role = Wagon.class, hint = "b")
+@Named("b")
+@Singleton
 public class WagonB extends WagonMock {
     public String[] getSupportedProtocols() {
         return new String[] {"b1", "b2"};

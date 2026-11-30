@@ -18,13 +18,12 @@
  */
 package org.apache.maven.repository.legacy;
 
-import org.apache.maven.wagon.Wagon;
-import org.codehaus.plexus.component.annotations.Component;
+import javax.inject.Named;
 
 /**
  * Wagon with per-lookup instantiation strategy.
  */
-@Component(role = Wagon.class, hint = "perlookup", instantiationStrategy = "per-lookup")
+@Named("perlookup")
 public class PerLookupWagon extends WagonMock {
 
     public String[] getSupportedProtocols() {

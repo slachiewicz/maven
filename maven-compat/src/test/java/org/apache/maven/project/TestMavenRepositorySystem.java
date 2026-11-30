@@ -18,14 +18,20 @@
  */
 package org.apache.maven.project;
 
+import javax.inject.Inject;
+import javax.inject.Named;
+import javax.inject.Singleton;
+
 import org.apache.maven.artifact.resolver.ArtifactResolver;
 import org.apache.maven.repository.RepositorySystem;
 import org.apache.maven.repository.legacy.LegacyRepositorySystem;
-import org.codehaus.plexus.component.annotations.Component;
-import org.codehaus.plexus.component.annotations.Requirement;
+import org.eclipse.sisu.Typed;
 
-@Component(role = RepositorySystem.class, hint = "classpath")
+@Named("classpath")
+@Singleton
+@Typed(RepositorySystem.class)
 public class TestMavenRepositorySystem extends LegacyRepositorySystem {
-    @Requirement(hint = "classpath")
+    @Inject
+    @Named("classpath")
     private ArtifactResolver artifactResolver;
 }

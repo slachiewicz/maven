@@ -18,14 +18,20 @@
  */
 package org.apache.maven.project;
 
+import javax.inject.Inject;
+import javax.inject.Named;
+import javax.inject.Singleton;
+
 import org.apache.maven.artifact.metadata.ArtifactMetadataSource;
 import org.apache.maven.artifact.resolver.ArtifactResolver;
 import org.apache.maven.artifact.resolver.DefaultArtifactResolver;
-import org.codehaus.plexus.component.annotations.Component;
-import org.codehaus.plexus.component.annotations.Requirement;
+import org.eclipse.sisu.Typed;
 
-@Component(role = ArtifactResolver.class, hint = "classpath")
+@Named("classpath")
+@Singleton
+@Typed(ArtifactResolver.class)
 public class TestArtifactResolver extends DefaultArtifactResolver {
-    @Requirement(hint = "classpath")
+    @Inject
+    @Named("classpath")
     private ArtifactMetadataSource source;
 }

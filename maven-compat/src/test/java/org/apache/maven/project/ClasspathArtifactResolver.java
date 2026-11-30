@@ -18,6 +18,9 @@
  */
 package org.apache.maven.project;
 
+import javax.inject.Named;
+import javax.inject.Singleton;
+
 import java.io.FileNotFoundException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -25,7 +28,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import org.codehaus.plexus.component.annotations.Component;
 import org.eclipse.aether.RepositorySystemSession;
 import org.eclipse.aether.artifact.Artifact;
 import org.eclipse.aether.impl.ArtifactResolver;
@@ -37,7 +39,8 @@ import org.eclipse.aether.transfer.ArtifactNotFoundException;
 /**
  * @author Benjamin Bentmann
  */
-@Component(role = ArtifactResolver.class, hint = "classpath")
+@Named("classpath")
+@Singleton
 public class ClasspathArtifactResolver implements ArtifactResolver {
 
     public List<ArtifactResult> resolveArtifacts(
